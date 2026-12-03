@@ -1,3 +1,9 @@
-/*
-    You can add your own custom styles here.
-*/
+/* Disable zebra striping in article tables */
+.article-content table tr:nth-child(even) {
+    background-color: transparent;
+}
+/* Highlight table headers */
+.article-content table thead th {
+    background-color: var(--tr-even-background-color);
+    font-weight: 600;
+}
