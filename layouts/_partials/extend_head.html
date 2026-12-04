@@ -3,6 +3,11 @@
 {{ if .Store.Get "hasMath" }}
     <link rel="stylesheet" href="{{ "vendor/katex-0.18.4/katex.min.css" | relURL }}">
 {{ end }}
+{{ if and .IsPage .Params.numberSections }}
+    {{ with resources.Get "css/numbered-sections.css" | minify | fingerprint }}
+        <link rel="stylesheet" href="{{ .RelPermalink }}">
+    {{ end }}
+{{ end }}
 {{ if and .IsPage (.Param "showToc") }}
     {{ with resources.Get "js/article-toc.js" | minify | fingerprint }}
         <script defer src="{{ .RelPermalink }}"></script>

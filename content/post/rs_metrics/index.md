@@ -10,6 +10,7 @@ tags:
     - Evaluation Metrics
     - Information Retrieval
 math: true
+numberSections: true
 draft: false
 ---
 

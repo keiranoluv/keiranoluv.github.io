@@ -1,0 +1,27 @@
+/* Match the H2–H4 levels in the article TOC. Each parent restarts its children. */
+.post-single > .post-content {
+    counter-reset: section subsection subheading;
+
+    > h2 {
+        counter-increment: section;
+        counter-set: subsection 0 subheading 0;
+        &::before { content: counter(section) ". "; }
+    }
+    > h3 {
+        counter-increment: subsection;
+        counter-set: subheading 0;
+        &::before { content: counter(section) "." counter(subsection) ". "; }
+    }
+    > h4 {
+        counter-increment: subheading;
+        &::before { content: counter(section) "." counter(subsection) "." counter(subheading) ". "; }
+    }
+}
+
+.toc ol { counter-reset: toc-section; }
+.toc ol > li { counter-increment: toc-section; }
+.toc ol > li > a::before {
+    content: counters(toc-section, ".") ".";
+    margin-inline-end: .4em;
+    font-variant-numeric: tabular-nums;
+}
