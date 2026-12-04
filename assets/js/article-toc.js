@@ -14,7 +14,7 @@
     let frame;
 
     function revealCurrentLink() {
-        if (!currentLink || !sidebar.matches || !toc.open) return;
+        if (!currentLink || !toc.open) return;
         const item = currentLink.getBoundingClientRect();
         const box = list.getBoundingClientRect();
         if (item.top < box.top) list.scrollTop += item.top - box.top;
@@ -24,7 +24,7 @@
     function update() {
         frame = 0;
         // Headings are in reading order. Find the last one past the reading line.
-        const readingLine = Math.min(64, window.innerHeight * 0.12);
+        const readingLine = sidebar.matches ? Math.min(64, window.innerHeight * 0.12) : toc.offsetHeight + 8;
         let start = 0;
         let end = sections.length;
         while (start < end) {
@@ -56,6 +56,16 @@
     toc.addEventListener('toggle', () => {
         scheduleUpdate();
         revealCurrentLink();
+    });
+    document.addEventListener('click', event => {
+        if (sidebar.matches || !toc.open) return;
+        if (!toc.contains(event.target) || event.target.closest('.toc a[href^="#"]')) toc.open = false;
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !sidebar.matches && toc.open) {
+            toc.open = false;
+            toc.querySelector('summary').focus({ preventScroll: true });
+        }
     });
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate);

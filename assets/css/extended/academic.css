@@ -103,6 +103,35 @@ body.list { background: var(--theme); }
 }
 
 /* Use the same TOC and anchor links in both layouts. */
+@media screen and (width < 64rem) {
+    .post-single:has(> .toc) { --toc-summary-height: 2.75rem; }
+    .post-single > .toc {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+    }
+    .toc summary { min-height: var(--toc-summary-height); align-content: center; }
+
+    /* Open over the text so toggling the list keeps the reader's place. */
+    .toc::details-content { overflow: visible; transition: none; }
+    .toc .inner {
+        position: absolute;
+        top: 100%;
+        inset-inline: -1px;
+        max-height: 55dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        margin: 0;
+        padding: .5rem 1rem;
+        background: var(--theme);
+        border: 1px solid var(--border);
+        border-radius: 0 0 var(--radius) var(--radius);
+    }
+    .post-single:has(> .toc) > .post-content :is(h2, h3, h4)[id] {
+        scroll-margin-top: calc(var(--toc-summary-height) + 8px);
+    }
+}
+
 @media (min-width: 64rem) {
     .main:has(.post-single > .toc) {
         --toc-width: clamp(16rem, 23vw, 20rem);
