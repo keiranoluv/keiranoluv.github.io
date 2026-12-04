@@ -3,7 +3,6 @@ title: "From My First Interview to Goodbye"
 description: "A small story about my first meeting with Sung-nim and the day we said goodbye."
 slug: "goodbye-sung-nim"
 date: 2026-12-04T00:00:00+07:00
-image: /images/cover.jpg
 categories:
     - Personal
 tags:

@@ -3,7 +3,6 @@ title: "Evaluation Metrics in Recommender Systems"
 description: "Understanding evaluation metrics in recommender systems: from intuition and mathematical foundations to practical examples."
 slug: rs-metrics
 date: 2026-12-02
-image: /images/cover.jpg
 categories:
     - Recommender Systems
 tags:

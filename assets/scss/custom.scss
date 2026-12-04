@@ -7,3 +7,138 @@
     background-color: var(--tr-even-background-color);
     font-weight: 600;
 }
+
+/* Keep the mobile header compact without changing its hamburger menu. */
+.left-sidebar {
+    --sidebar-avatar-size: 64px;
+    --sidebar-element-separation: 16px;
+    --emoji-size: 26px;
+    --emoji-font-size: 14px;
+    --menu-icon-separation: 14px;
+}
+
+/* Use Stack's desktop breakpoint for the compact navigation. */
+@media (min-width: 768px) {
+    .container.main-container {
+        --left-sidebar-max-width: 160px;
+        column-gap: 24px;
+    }
+
+    .left-sidebar #main-menu,
+    .left-sidebar #main-menu .menu-bottom-section ol {
+        gap: 12px;
+    }
+
+    .left-sidebar #main-menu a,
+    .left-sidebar #dark-mode-toggle {
+        min-height: 44px;
+    }
+
+    /* Keep navigation available while giving article text the reclaimed space. */
+    .article-page .container.main-container {
+        --left-sidebar-max-width: 64px;
+    }
+
+    .article-page .left-sidebar {
+        --sidebar-avatar-size: 44px;
+        --sidebar-element-separation: 12px;
+        --menu-icon-separation: 0px;
+        align-items: center;
+        z-index: 2;
+
+        .site-meta,
+        .site-avatar .emoji {
+            display: none;
+        }
+
+        .menu-social {
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .menu-social a,
+        #main-menu a,
+        #dark-mode-toggle {
+            display: flex;
+            position: relative;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            min-height: 44px;
+            border-radius: var(--card-border-radius);
+
+            &:hover,
+            &:focus-visible {
+                background: var(--card-background);
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--accent-color);
+                outline-offset: 2px;
+            }
+        }
+
+        #main-menu {
+            width: 44px;
+            overflow: visible;
+            gap: 8px;
+
+            /* Visually hide labels, retaining accessible names for the links. */
+            a > span,
+            #dark-mode-toggle > span {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                padding: 0;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+
+            /* Show the existing labels as tooltips on hover or keyboard focus. */
+            a:hover > span,
+            a:focus-visible > span,
+            #dark-mode-toggle:hover > span {
+                inset-inline-start: calc(100% + 8px);
+                width: max-content;
+                height: auto;
+                padding: 8px 12px;
+                clip-path: none;
+                color: var(--card-text-color-main);
+                background: var(--card-background);
+                border-radius: var(--card-border-radius);
+                box-shadow: var(--shadow-l1);
+                pointer-events: none;
+            }
+        }
+    }
+}
+
+/* Slightly denser desktop typography; retain the mobile reading size. */
+@media (min-width: 1024px) {
+    html {
+        font-size: 56.25%; /* 90% of Stack's 62.5% root size. */
+    }
+}
+
+/* Reclaim the outer gutters on wide article pages, keeping the original TOC
+   width at Stack's former 1536px container limit: (1536px - 40px) * 25%. */
+@media (min-width: 1536px) {
+    .article-page .container.main-container {
+        max-width: none;
+        --container-padding: 32px;
+        --right-sidebar-max-width: 374px;
+    }
+}
+
+/* On short landscape screens, keep every rail control reachable by scrolling. */
+@media (min-width: 768px) and (max-height: 600px) {
+    .article-page .left-sidebar {
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        > * {
+            flex-shrink: 0;
+        }
+    }
+}
