@@ -16,7 +16,10 @@ Edit the Home-Info introduction, portrait and social profiles in
 
 Posts live in `content/post/` and are listed at `/blog/`. Keep existing slugs
 to preserve links under `/p/`. Place article images beside the post’s
-`index.md`. Goldmark passes LaTeX to Hugo for build-time MathML rendering.
+`index.md`. Hugo renders LaTeX at build time as KaTeX HTML with accessible
+MathML. Math pages load the accompanying CSS and WOFF2 fonts from
+`static/vendor/katex-0.18.4/`, sourced from the KaTeX npm release matching
+Hugo's renderer.
 PaperMod search uses the generated `/index.json`.
 
 GitHub Actions builds and deploys the production site to Pages on pushes to

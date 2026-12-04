@@ -68,7 +68,7 @@ body.list { background: var(--theme); }
 .post-content th { background: var(--code-bg); }
 .article-categories, .article-license { color: var(--secondary); font-size: .9rem; }
 .display-math { overflow-x: auto; margin-block: var(--content-gap); }
-.display-math math { min-width: max-content; }
+.display-math .katex-display { min-width: max-content; margin: 0; padding-block: .2em; }
 .video-embed { width: 100%; aspect-ratio: 16 / 9; border: 0; }
 .post-content video { max-width: 100%; }
 

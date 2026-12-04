@@ -1,3 +1,9 @@
+{{/* Render the page before checking the flag set by the math render hook. */}}
+{{ $wordCount := .WordCount }}
+{{ if .Store.Get "hasMath" }}
+    <link rel="stylesheet" href="{{ "vendor/katex-0.18.4/katex.min.css" | relURL }}">
+{{ end }}
+
 {{ with resources.Get "img/favicon.jpg" }}
     {{ .Publish }}
     {{ (.Fill "180x180 png" | resources.Copy "apple-touch-icon.png").Publish }}
