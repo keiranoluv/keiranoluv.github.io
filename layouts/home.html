@@ -22,6 +22,9 @@
 </section>
 
 {{ with site.GetPage "/research" }}
-<section class="interests" aria-label="Research interests">{{ .Summary }}</section>
+<section class="interests" aria-labelledby="research-interests">
+    <h2 id="research-interests">Research Interests</h2>
+    {{ .Summary }}
+</section>
 {{ end }}
 {{ end }}

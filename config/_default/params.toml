@@ -10,7 +10,7 @@ dateFormat = "January 2, 2006"
 
 [homeInfoParams]
     title = "Nguyen Toan"
-    role = "AI Engineer · M.Sc. Student in Computer Science"
+    role = "AI Engineer · M.Sc. Student in Artificial Intelligence at HCMUS (VNU-HCM)"
     content = "Interested in machine learning, recommender systems, model optimization, and AI accelerators."
     avatar = "img/avatar.jpg"
     recentLimit = 4
