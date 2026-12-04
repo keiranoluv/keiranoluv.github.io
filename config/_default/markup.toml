@@ -9,7 +9,7 @@
     # https://gohugo.io/content-management/mathematics/
     [goldmark.extensions.passthrough.delimiters]
         block  = [['\[', '\]'], ['$$', '$$']]
-        inline = [['\(', '\)']]
+        inline = [['\(', '\)'], ['$', '$']]
 
 [tableOfContents]
     endLevel   = 4
@@ -21,6 +21,6 @@
     codeFences         = true
     guessSyntax        = true
     lineNoStart        = 1
-    lineNos            = true
+    lineNos            = false
     lineNumbersInTable = true
     tabWidth           = 4

@@ -1,25 +1,24 @@
-# Configure main menu and social menu
-#[[main]]
-#identifier = "home"
-#name = "Home"
-#url = "/"
-#[main.params]
-#icon = "home"
-#newtab = true
+[[main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 10
 
-[[social]]
-    identifier = "github"
-    name       = "GitHub"
-    url        = "https://github.com/keiranoluv"
+[[main]]
+    name = "Blog"
+    pageRef = "/post"
+    weight = 20
 
-    [social.params]
-        icon = "brand-github"
+[[main]]
+    name = "Research"
+    pageRef = "/research"
+    weight = 30
 
-[[social]]
-    identifier = "telegram"
-    name       = "Telegram"
-    url        = "https://t.me/ChuChonXanhDeThuong"
+[[main]]
+    name = "Projects"
+    pageRef = "/projects"
+    weight = 40
 
-    [social.params]
-        icon = "brand-telegram"
-
+[[main]]
+    name = "CV"
+    pageRef = "/cv"
+    weight = 50

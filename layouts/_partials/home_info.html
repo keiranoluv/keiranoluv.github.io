@@ -1,0 +1,8 @@
+{{ with site.Params.homeInfoParams }}
+<div class="home-info">
+    <h1>{{ .title }}</h1>
+    <p class="role">{{ .role }}</p>
+    <p>{{ .content | markdownify }}</p>
+    {{ partial "social_icons.html" (dict) }}
+</div>
+{{ end }}

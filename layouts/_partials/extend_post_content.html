@@ -1,0 +1,9 @@
+{{ range .Params.links }}
+<p><a href="{{ .website }}">{{ with .image }}<img src="{{ . }}" width="32" height="32" loading="lazy" alt="">{{ end }} {{ .title }}</a> · {{ .description }}</p>
+{{ end }}
+{{ with .GetTerms "categories" }}
+<p class="article-categories">Categories · {{ range $i, $term := . }}{{ if $i }}, {{ end }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</p>
+{{ end }}
+{{ with .Params.license }}
+<p class="article-license">Licensed under <a rel="license" href="{{ .url }}">{{ .name }}</a></p>
+{{ end }}

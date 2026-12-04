@@ -1,57 +1,31 @@
-# Pages placed under these sections will be shown on homepage and archive page.
+description = "Nguyen Toan’s personal website and technical blog."
 mainSections = ["post"]
-# Output page's full content in RSS.
-rssFullContent = true
-favicon        = "img/favicon.jpg"
+defaultTheme = "auto"
+disableScrollToTop = true
+showCodeCopyButtons = true
+showFullTextInRSS = true
+useHugoToc = true
+hideMeta = true
+dateFormat = "January 2, 2006"
 
-# Accepted values: "default", "lastmod"
-# default = see https://gohugo.io/quick-reference/glossary/#default-sort-order
-# lastmod = sort by last modified date, in descending order
-SortBy              = "default"
+[homeInfoParams]
+    title = "Nguyen Toan"
+    role = "AI Engineer · M.Sc. Student in Computer Science"
+    content = "Interested in machine learning, recommender systems, model optimization, and AI accelerators."
+    avatar = "img/avatar.jpg"
+    recentLimit = 4
+
+[[socialIcons]]
+    name = "github"
+    url = "https://github.com/keiranoluv"
+
+[cover]
+    hiddenInList = true
+
+[assets]
+    favicon = "img/favicon-rounded.png"
+    favicon16x16 = "img/favicon-rounded-16.png"
+    favicon32x32 = "img/favicon-rounded-32.png"
 
 [footer]
-    since      = 2020
-    customText = ""
-
-[dateFormat]
-    published   = ":date_full"
-    lastUpdated = ":date_full"
-
-[sidebar]
-    emoji    = "💙"
-    subtitle = "Nothing to show ..."
-    avatar   = "img/avatar.jpg"
-
-[article]
-    headingAnchor = false
-    math          = false
-    readingTime   = true
-
-    [article.license]
-        enabled = true
-        default = "Licensed under CC BY-NC-SA 4.0"
-
-[widgets]
-    homepage = [
-        { type = "search" },
-        { type = "archives", params = { limit = 5 } },
-        { type = "categories", params = { limit = 10 } },
-        { type = "tag-cloud", params = { limit = 10 } },
-    ]
-    page = [{ type = "toc" }]
-
-[opengraph.twitter]
-    site = ""
-    card = "summary_large_image"
-
-[colorScheme]
-    toggle  = true
-    default = "auto"
-
-## Comments
-[comments]
-    enabled  = true
-    provider = "disqus"
-
-    # See all the available configurations at https://github.com/CaiJimmy/hugo-theme-stack/blob/master/config/_default/params.toml
-    # Copy the configurations you need from there and paste it here.
+    text = "[Search](/search/) · [Archives](/archives/) · [Categories](/categories/) · [Tags](/tags/)"

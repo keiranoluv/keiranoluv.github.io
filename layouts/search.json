@@ -1,0 +1,10 @@
+{{/* Preserve the previously published /search/index.json for existing clients. */}}
+{{- $entries := slice -}}
+{{- range (where site.RegularPages "Section" "in" site.Params.mainSections).ByPublishDate.Reverse -}}
+    {{- $entry := dict "title" .Title "date" .Date "permalink" .RelPermalink "content" .Plain -}}
+    {{- with .Resources.Get (default "" .Params.image) -}}
+        {{- $entry = merge $entry (dict "image" .Permalink) -}}
+    {{- end -}}
+    {{- $entries = $entries | append $entry -}}
+{{- end -}}
+{{- $entries | jsonify -}}

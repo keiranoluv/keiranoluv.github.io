@@ -1,0 +1,11 @@
+{{ with resources.Get "img/favicon.jpg" }}
+    {{ .Publish }}
+    {{ (.Fill "180x180 png" | resources.Copy "apple-touch-icon.png").Publish }}
+
+    {{/* Mask before downsampling so even the smallest tab icon has smooth corners. */}}
+    {{ $rounded := (.Fill "192x192 png").Filter (images.Mask (resources.Get "img/rounded-square-mask.png")) }}
+    {{ $icons := site.Params.assets }}
+    {{ range $name, $size := dict $icons.favicon 48 $icons.favicon16x16 16 $icons.favicon32x32 32 }}
+        {{ ($rounded.Resize (printf "%dx%d png" $size $size) | resources.Copy $name).Publish }}
+    {{ end }}
+{{ end }}

@@ -1,0 +1,27 @@
+{{ define "main" }}
+<section class="introduction" aria-label="Introduction">
+    {{ partial "home_info.html" . }}
+    {{ with resources.Get site.Params.homeInfoParams.avatar }}
+        {{ .Publish }}
+        <img class="portrait" src="{{ (.Fill "168x168").RelPermalink }}" width="84" height="84" alt="">
+    {{ end }}
+</section>
+
+<section class="recent" aria-labelledby="recent-title">
+    <h2 id="recent-title">Recent Posts</h2>
+    {{ range first site.Params.homeInfoParams.recentLimit (where site.RegularPages "Section" "in" site.Params.mainSections).ByPublishDate.Reverse }}
+        <article class="recent-post">
+            <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+            <div class="entry-footer">
+                <time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate | time.Format site.Params.dateFormat }}</time>
+                {{ range .GetTerms "categories" }} · <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+            </div>
+            <p>{{ .Description | default (.Summary | plainify) }}</p>
+        </article>
+    {{ end }}
+</section>
+
+{{ with site.GetPage "/research" }}
+<section class="interests" aria-label="Research interests">{{ .Summary }}</section>
+{{ end }}
+{{ end }}
