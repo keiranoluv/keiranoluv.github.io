@@ -3,6 +3,11 @@
 {{ if .Store.Get "hasMath" }}
     <link rel="stylesheet" href="{{ "vendor/katex-0.18.4/katex.min.css" | relURL }}">
 {{ end }}
+{{ if and .IsPage (.Param "showToc") }}
+    {{ with resources.Get "js/article-toc.js" | minify | fingerprint }}
+        <script defer src="{{ .RelPermalink }}"></script>
+    {{ end }}
+{{ end }}
 
 {{ with resources.Get "img/favicon.jpg" }}
     {{ .Publish }}

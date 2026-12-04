@@ -7,3 +7,6 @@
 {{ with .Params.license }}
 <p class="article-license">Licensed under <a rel="license" href="{{ .url }}">{{ .name }}</a></p>
 {{ end }}
+{{ if eq .Section "post" }}
+<a class="article-back-to-top" href="#top"><span aria-hidden="true">↑</span> Back to top</a>
+{{ end }}
