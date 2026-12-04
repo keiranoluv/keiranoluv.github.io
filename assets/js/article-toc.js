@@ -10,11 +10,17 @@
     if (!sections.length) return;
 
     const sidebar = window.matchMedia('(min-width: 64rem)');
+    const header = toc.parentElement.querySelector('.post-header');
+    const controls = document.getElementById('mobile-toc-controls')?.content;
+    const sheet = controls?.querySelector('dialog');
+    const inlineButton = controls?.querySelector('.toc-inline');
+    const floatingButton = controls?.querySelector('.toc-float');
+    const supportsSheet = typeof sheet?.showModal === 'function';
     let currentLink;
     let frame;
 
     function revealCurrentLink() {
-        if (!currentLink || !toc.open) return;
+        if (!currentLink || !(toc.open || sheet?.open)) return;
         const item = currentLink.getBoundingClientRect();
         const box = list.getBoundingClientRect();
         if (item.top < box.top) list.scrollTop += item.top - box.top;
@@ -23,8 +29,11 @@
 
     function update() {
         frame = 0;
+        if (supportsSheet && !sidebar.matches) {
+            floatingButton.hidden = header.getBoundingClientRect().bottom > 0;
+        }
         // Headings are in reading order. Find the last one past the reading line.
-        const readingLine = sidebar.matches ? Math.min(64, window.innerHeight * 0.12) : toc.offsetHeight + 8;
+        const readingLine = Math.min(64, window.innerHeight * 0.12);
         let start = 0;
         let end = sections.length;
         while (start < end) {
@@ -47,8 +56,35 @@
     }
 
     function setLayout() {
+        if (supportsSheet) {
+            const mobile = !sidebar.matches;
+            if (sheet.open) sheet.close();
+            // Move the existing links so scroll tracking, numbering and anchors stay in sync.
+            (mobile ? sheet : toc).append(list);
+            toc.hidden = mobile;
+            inlineButton.hidden = !mobile;
+            floatingButton.hidden = true;
+        }
         toc.open = sidebar.matches;
         scheduleUpdate();
+    }
+
+    if (supportsSheet) {
+        (header.querySelector('.post-meta') || header).append(inlineButton);
+        document.body.append(floatingButton, sheet);
+        function openSheet() {
+            sheet.showModal();
+            revealCurrentLink();
+        }
+        inlineButton.addEventListener('click', openSheet);
+        floatingButton.addEventListener('click', openSheet);
+        sheet.addEventListener('click', event => {
+            if (event.target === sheet) sheet.close();
+        });
+        // Dismiss before PaperMod's anchor handler scrolls to and focuses the heading.
+        list.addEventListener('click', event => {
+            if (sheet.open && event.target.closest('a[href^="#"]')) sheet.close();
+        }, true);
     }
 
     setLayout();
@@ -56,16 +92,6 @@
     toc.addEventListener('toggle', () => {
         scheduleUpdate();
         revealCurrentLink();
-    });
-    document.addEventListener('click', event => {
-        if (sidebar.matches || !toc.open) return;
-        if (!toc.contains(event.target) || event.target.closest('.toc a[href^="#"]')) toc.open = false;
-    });
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && !sidebar.matches && toc.open) {
-            toc.open = false;
-            toc.querySelector('summary').focus({ preventScroll: true });
-        }
     });
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate);

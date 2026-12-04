@@ -10,3 +10,19 @@
 {{ if eq .Section "post" }}
 <a class="article-back-to-top" href="#top"><span aria-hidden="true">↑</span> Back to top</a>
 {{ end }}
+{{ if .Param "showToc" }}
+<template id="mobile-toc-controls">
+    <button type="button" class="toc-inline" aria-haspopup="dialog" aria-controls="toc-sheet" hidden>Contents</button>
+    <button type="button" class="toc-float" aria-label="Open table of contents" aria-haspopup="dialog" aria-controls="toc-sheet" hidden>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/>
+        </svg>
+    </button>
+    <dialog id="toc-sheet" class="toc toc-sheet" aria-labelledby="toc-sheet-title">
+        <header>
+            <strong id="toc-sheet-title">Table of Contents</strong>
+            <form method="dialog"><button type="submit">Close</button></form>
+        </header>
+    </dialog>
+</template>
+{{ end }}
