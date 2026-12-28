@@ -1,0 +1,55 @@
+.main > .introduction {
+    border: 0;
+    padding-block: 1.2rem .25rem;
+}
+.introduction .home-info h1 {
+    font-weight: 600;
+    letter-spacing: -.02em;
+}
+.main > .recent, .main > .interests {
+    padding-block-start: 1.85rem;
+}
+.main > .recent h2, .main > .interests h2 {
+    font-weight: 600;
+    font-size: 1.125rem;
+}
+.recent .recent-post {
+    padding: 1rem 0 0;
+    border: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem 1.25rem;
+}
+.recent .recent-post + .recent-post { padding-top: 1.4rem; }
+.recent .recent-post h3 {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    font-weight: 500;
+}
+.recent .recent-post .entry-footer {
+    margin: 0 0 0 auto;
+    font-size: .875rem;
+}
+.recent .recent-post .entry-footer a { color: inherit; }
+.recent .recent-post p, .main > .interests ul {
+    color: color-mix(in srgb, var(--primary) 64%, var(--secondary));
+}
+.recent .recent-post p { flex: 0 0 100%; }
+.main > .interests ul {
+    display: block;
+    margin-top: .65rem;
+}
+.main > .interests li {
+    display: inline;
+    background: none;
+    padding: 0;
+    font-size: .975rem;
+}
+.main > .interests li:not(:last-child)::after {
+    content: ", ";
+}
+@media (max-width: 46rem) {
+    .recent .recent-post .entry-footer { flex-basis: 100%; margin: 0; }
+    .main > .introduction { padding-block-start: .85rem; }
+}
