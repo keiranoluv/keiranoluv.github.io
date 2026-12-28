@@ -1,0 +1,63 @@
+:is(.recent, .blog-item, .more-posts) a:is(:hover, :focus-visible) {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: .22em;
+}
+
+/* Blog index */
+.blog-links { font-size: calc(.95rem * var(--text-scale)); }
+.blog-year { margin-block: 2rem; }
+.blog-year h2, .more-posts h2 { font-size: calc(1.125rem * var(--text-scale)); font-weight: 600; }
+.blog-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: .2rem 1rem;
+    margin-top: 1.25rem;
+}
+.blog-item h3 { font-size: calc(1.0625rem * var(--text-scale)); font-weight: 500; line-height: 1.4; }
+.blog-item time, .blog-item .entry-footer {
+    font-size: calc(.9rem * var(--text-scale));
+    color: var(--secondary);
+}
+.blog-item .entry-footer { grid-column: 1 / -1; }
+.blog-item .entry-footer a { color: inherit; }
+
+/* Article reading */
+.reading-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 3;
+    height: 2px;
+    background: var(--primary);
+    transform-origin: left;
+    transform: scaleX(0);
+    pointer-events: none;
+}
+.post-single:has(.reading-progress) > .post-content {
+    --content-gap: 1.35rem;
+    line-height: 1.75;
+}
+.post-single:has(.reading-progress) .post-content :is(h2, h3, h4) {
+    font-weight: 600;
+    line-height: 1.35;
+    margin-block: 1.65em .65em;
+    scroll-margin-top: 1rem;
+}
+.post-single:has(.reading-progress) .post-content h2 { font-size: calc(clamp(1.35rem, 3vw, 1.7rem) * var(--text-scale)); }
+.post-single:has(.reading-progress) .post-content h3 { font-size: calc(1.25rem * var(--text-scale)); }
+.post-single:has(.reading-progress) .post-content h4 { font-size: calc(1.1rem * var(--text-scale)); }
+.post-single .post-content .anchor:not([hidden]) {
+    display: inline-flex;
+    color: var(--secondary);
+    font-size: .8em;
+    font-weight: 500;
+    margin-inline-start: .5em;
+    user-select: none;
+}
+@media (hover: hover) {
+    .post-content :not(:hover) > .anchor:not(:focus-visible) { opacity: 0; }
+}
+.more-posts { margin-block: 2rem .5rem; }
+.more-posts ul { list-style: none; margin-top: .65rem; }
+.more-posts a { display: inline-block; padding-block: .25rem; }

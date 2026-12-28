@@ -11,7 +11,7 @@
 }
 .main > .recent h2, .main > .interests h2 {
     font-weight: 600;
-    font-size: 1.125rem;
+    font-size: calc(1.125rem * var(--text-scale));
 }
 .recent .recent-post {
     padding: 1rem 0 0;
@@ -23,13 +23,13 @@
 }
 .recent .recent-post + .recent-post { padding-top: 1.4rem; }
 .recent .recent-post h3 {
-    font-size: 1.0625rem;
+    font-size: calc(1.0625rem * var(--text-scale));
     line-height: 1.4;
     font-weight: 500;
 }
 .recent .recent-post .entry-footer {
     margin: 0 0 0 auto;
-    font-size: .875rem;
+    font-size: calc(.875rem * var(--text-scale));
 }
 .recent .recent-post .entry-footer a { color: inherit; }
 .recent .recent-post p, .main > .interests ul {
@@ -44,7 +44,7 @@
     display: inline;
     background: none;
     padding: 0;
-    font-size: .975rem;
+    font-size: calc(.975rem * var(--text-scale));
 }
 .main > .interests li:not(:last-child)::after {
     content: ", ";
@@ -52,4 +52,15 @@
 @media (max-width: 46rem) {
     .recent .recent-post .entry-footer { flex-basis: 100%; margin: 0; }
     .main > .introduction { padding-block-start: .85rem; }
+}
+
+.recent-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .75rem;
+}
+.recent-heading a {
+    font-size: calc(.9rem * var(--text-scale));
+    color: var(--secondary);
 }

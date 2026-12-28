@@ -1,0 +1,13 @@
+{{ $others := .CurrentSection.RegularPages.ByPublishDate.Reverse | complement (slice .) }}
+{{ $matches := where $others "Params.tags" "intersect" (.Params.tags | default slice) }}
+{{ $matches = union $matches (where $others "Params.categories" "intersect" (.Params.categories | default slice)) }}
+{{ with first 3 ($matches | default $others) }}
+<section class="more-posts">
+    <h2>{{ if $matches }}Related posts{{ else }}More posts{{ end }}</h2>
+    <ul>
+        {{ range . }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{ end }}
+    </ul>
+</section>
+{{ end }}

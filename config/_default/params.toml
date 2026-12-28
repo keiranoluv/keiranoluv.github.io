@@ -6,7 +6,7 @@ showCodeCopyButtons = true
 showFullTextInRSS = true
 useHugoToc = true
 hideMeta = true
-dateFormat = "January 2, 2006"
+dateFormat = "Jan 2, 2006"
 
 [homeInfoParams]
     title = "Nguyen Toan"

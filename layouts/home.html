@@ -8,7 +8,12 @@
 </section>
 
 <section class="recent" aria-labelledby="recent-title">
-    <h2 id="recent-title">Recent Posts</h2>
+    <div class="recent-heading">
+        <h2 id="recent-title">Recent Posts</h2>
+        {{ with site.GetPage "/post" }}
+            <a href="{{ .RelPermalink }}">View all posts <span aria-hidden="true">→</span></a>
+        {{ end }}
+    </div>
     {{ range first site.Params.homeInfoParams.recentLimit (where site.RegularPages "Section" "in" site.Params.mainSections).ByPublishDate.Reverse }}
         <article class="recent-post">
             <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>

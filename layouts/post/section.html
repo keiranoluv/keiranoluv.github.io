@@ -1,0 +1,33 @@
+{{ define "main" }}
+<header class="page-header">
+    {{ partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+</header>
+<div class="post-content md-content blog-links">{{ .Content }}</div>
+
+{{ $pager := .Paginate .RegularPages.ByPublishDate.Reverse }}
+{{ range $pager.Pages.GroupByPublishDate "2006" }}
+<section class="blog-year">
+    <h2>{{ .Key }}</h2>
+    {{ range .Pages }}
+    <article class="blog-item">
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .Draft }} (Draft){{ end }}</h3>
+        <time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate | time.Format "Jan 2" }}</time>
+        {{ with .GetTerms "categories" }}
+        <div class="entry-footer">
+            {{ range $i, $term := . }}{{ if $i }} · {{ end }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+        </div>
+        {{ end }}
+    </article>
+    {{ end }}
+</section>
+{{ end }}
+{{ if gt $pager.TotalPages 1 }}
+<footer class="page-footer">
+    <nav class="pagination">
+        {{ with $pager.Prev }}<a class="prev" href="{{ .URL }}">« {{ i18n "prev_page" }}</a>{{ end }}
+        {{ with $pager.Next }}<a class="next" href="{{ .URL }}">{{ i18n "next_page" }} »</a>{{ end }}
+    </nav>
+</footer>
+{{ end }}
+{{ end }}
